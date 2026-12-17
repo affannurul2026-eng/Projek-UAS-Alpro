@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>K06 - Prioritas Layanan Kesehatan (Demo)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <p class="eyebrow">K06 / Simulasi Fiktif</p>
+    <h1>Prioritas Layanan Kesehatan</h1>
+    <p class="sub">Demo web statis (HTML/CSS/JS) untuk parity logika C++17. Bukan triase klinis/diagnosis/keputusan medis nyata. Data 30 record sintetis (seed 42).</p>
+  </header>
+
+  <main class="container">
+    <section class="panel controls">
+      <div class="row">
+        <button id="btnLoad">Muat 30 Data</button>
+        <button id="btnScore">Hitung Skor & Ranking</button>
+        <label>Filter:
+          <select id="filterStatus">
+            <option value="ALL">Semua</option>
+            <option value="VALID">VALID</option>
+            <option value="DATA_INCOMPLETE">DATA_INCOMPLETE</option>
+            <option value="INVALID">INVALID</option>
+          </select>
+        </label>
+      </div>
+      <div class="row">
+        <label>Cari ID: <input id="searchId" placeholder="mis. K06-015"></label>
+        <button id="btnSearchId">Cari ID</button>
+        <label>Nama: <input id="searchName" placeholder="mis. Aruna"></label>
+        <button id="btnSearchName">Cari Nama</button>
+        <button id="btnReset">Reset Tampilan</button>
+      </div>
+      <div id="message" class="message">Siap. Klik "Muat 30 Data".</div>
+    </section>
+
+    <section class="panel">
+      <h2>Tambah / Uji Record (Validasi)</h2>
+      <form id="formAdd" class="grid-form">
+        <label>ID <input name="id" required placeholder="K06-031"></label>
+        <label>Nama fiktif <input name="nama_fiktif" required placeholder="KasusFiktif"></label>
+        <label>Urgency (0-4) <input name="urgency_level" type="number" min="0" max="4" value="2"></label>
+        <label>Severity (0-4) <input name="severity_level" type="number" min="0" max="4" value="2"></label>
+        <label>Vulnerability (0-4) <input name="vulnerability_level" type="number" min="0" max="4" value="2"></label>
+        <label>Waiting (menit) <input name="waiting_minutes" type="number" min="0" value="30"></label>
+        <label>Service need (0-4) <input name="service_need_level" type="number" min="0" max="4" value="2"></label>
+        <label>Resource (unit) <input name="resource_available_units" type="number" min="0" value="5"></label>
+        <div class="form-actions">
+          <button type="submit">Tambah / Validasi</button>
+          <span class="hint">Kosong/di luar rentang akan ditandai DATA_INCOMPLETE/INVALID (bukan 0).</span>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel stats">
+      <div class="stat"><span class="label">Total</span><span id="statTotal" class="value">0</span></div>
+      <div class="stat"><span class="label">VALID</span><span id="statValid" class="value">0</span></div>
+      <div class="stat"><span class="label">INCOMPLETE</span><span id="statIncomplete" class="value">0</span></div>
+      <div class="stat"><span class="label">INVALID</span><span id="statInvalid" class="value">0</span></div>
+      <div class="stat"><span class="label">Diranking</span><span id="statRanked" class="value">0</span></div>
+    </section>
+
+    <section class="panel">
+      <h2>Data Kasus</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th><th>Nama</th><th>U</th><th>Sv</th><th>Vl</th><th>Wait</th><th>Need</th><th>Res</th><th>Status</th><th>Alasan</th><th>M1</th><th>M2</th><th>S</th>
+            </tr>
+          </thead>
+          <tbody id="tbodyData"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Ranking (Hanya VALID)</h2>
+      <p class="hint">Urutan: S desc, lalu M1 desc, lalu ID asc. Formula: S = 0.50*M1 + 0.50*M2.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Rank</th><th>ID</th><th>Nama</th><th>M1</th><th>M2</th><th>S</th></tr>
+          </thead>
+          <tbody id="tbodyRank"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel note">
+      <h2>Catatan Audit</h2>
+      <ul>
+        <li>Demo ini statis (GitHub Pages). C++17 console adalah implementasi utama algoritma.</li>
+        <li>Perhitungan JS mengikuti spesifikasi C++17: ordinal 0-4 => 0/25/50/75/100; min-max benefit/cost; max==min => 50; presisi internal, tampil 2 desimal.</li>
+        <li>Record <code>DATA_INCOMPLETE</code>/<code>INVALID</code> tidak dihitung dan tidak masuk ranking.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer">K06 Prioritas Layanan Kesehatan — simulasi fiktif, bukan saran medis.</footer>
+  <script src="app.js"></script>
+</body>
+</html>
